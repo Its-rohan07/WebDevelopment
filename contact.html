@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everest Cafe - Contact</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{background:#fffaf5;font-family:sans-serif}
+.text-cafe{color:#8B4513}
+.btn-cafe{background:#8B4513;color:#fff}
+.card{padding:20px;border-radius:15px;margin-bottom:20px}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+<div class="container">
+<a class="navbar-brand text-cafe" href="#">Everest Cafe</a>
+<div class="ms-auto">
+<a class="me-3" href="index.html">Home</a>
+<a class="me-3" href="services.html">Services</a>
+<a class="text-cafe" href="#">Contact</a>
+</div>
+</div>
+</nav>
+
+<div class="container my-5 row">
+
+<!-- About -->
+<div class="col-md-6">
+<div class="card">
+<h3 class="text-cafe">About</h3>
+<p>Everest Cafe started in 2020. We serve coffee with Himalayan taste.</p>
+<p>📍 69 Mountain street</p>
+<p>📞 +977 9812345678</p>
+<p>✉ hello@everestcafe.com</p>
+</div>
+</div>
+
+<!-- Form -->
+<div class="col-md-6">
+<div class="card">
+<h3 class="text-cafe">Contact</h3>
+
+<form id="form">
+<input class="form-control mb-2" id="name" placeholder="Name">
+<div id="nErr" class="text-danger small"></div>
+
+<input class="form-control mb-2" id="email" placeholder="Email">
+<div id="eErr" class="text-danger small"></div>
+
+<textarea class="form-control mb-2" id="msg" placeholder="Message"></textarea>
+<div id="mErr" class="text-danger small"></div>
+
+<button class="btn btn-cafe w-100">Send</button>
+
+<div id="ok" class="alert alert-success mt-2" style="display:none">
+Sent successfully
+</div>
+</form>
+
+</div>
+</div>
+
+</div>
+
+<!-- Map -->
+<div class="container">
+<div class="card text-center">
+<h4>Find Us</h4>
+<p>123 Summit Street (Google Maps)</p>
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="text-center p-3 mt-4 bg-dark text-light">
+© 2025 Everest Cafe
+</footer>
+
+<script>
+const f=document.getElementById('form');
+
+f.onsubmit=e=>{
+e.preventDefault();
+
+let n=name.value.trim(),
+    em=email.value.trim(),
+    m=msg.value.trim(),
+    ok=true;
+
+nErr.innerText=eErr.innerText=mErr.innerText='';
+okBox.style.display='none';
+
+if(!n){nErr.innerText='Enter name';ok=false;}
+if(!em||!em.includes('@')){eErr.innerText='Enter valid email';ok=false;}
+if(!m){mErr.innerText='Enter message';ok=false;}
+
+if(ok){
+okBox.style.display='block';
+f.reset();
+setTimeout(()=>okBox.style.display='none',3000);
+}
+}
+</script>
+
+</body>
+</html>
